@@ -152,7 +152,7 @@ const csv=t=>{const f=[[]];let c='',q=false;for(let k=0;k<t.length;k++){const x=
  if(q){if(x==='"'){if(t[k+1]==='"'){c+=x;k++}else q=false}else c+=x}
  else if(x==='"')q=true;else if(x===','){f.at(-1).push(c);c=''}else if(x==='\n'){f.at(-1).push(c);c='';f.push([])}else if(x!=='\r')c+=x}
  f.at(-1).push(c);return f};
-const pesos=v=>{v=v.trim();if(!v)return null;if(!/^\$?\s*\d[\d.,\s]*$/.test(v))return undefined;return +v.replace(/[.,]\d{1,2}$/,'').replace(/\D/g,'')||undefined};
+const pesos=v=>{v=v.trim();if(!v)return null;if(!/^\$?\s*\d[\d.,\s]*$/.test(v))return undefined;const n=+v.replace(/[.,]\d{1,2}$/,'').replace(/\D/g,'');return n>=1000?n:undefined}; // bajo 1000: punto de miles mal leído
 const aplicar=t=>{let n=0;for(const [cod='',pr='',dos='',est='',lib='']of csv(t)){
  const i=de(cod.trim().toUpperCase()),e=est.trim().toLowerCase();if(!i||!Object.hasOwn(EST,e))continue;
  n++;i.estado=e;const p=pesos(pr),d=pesos(dos);if(p!==undefined)i.precio=p;if(d!==undefined)i.dos=d;
