@@ -57,7 +57,7 @@ const FONOS=['56962464915','56988994642'];
 const CUENTA=[['Nombre','Rafael Labarca Urzúa'],['RUT','15.383.743-0'],['Banco','Mercado Pago'],['Tipo de cuenta','Cuenta Vista'],['Número de cuenta','1020180327'],['Email','rafael@labarca.cl']];
 // uso: Nuevo | Como nuevo | Buen estado | Con marcas de uso
 // alt: segundo precio de un artículo, solo en este archivo
-// fotos: [archivo, texto, origen]; sin origen es "Foto real"
+// fotos: [archivo, texto, origen]; sin origen no muestra etiqueta
 const IK='https://www.ikea.com/cl/es/';
 const T='Foto de la tienda',R='Foto referencial',D='Dibujo referencial';
 const items=[
@@ -156,9 +156,6 @@ const items=[
 {cod:'DEC-08',cat:'Decoración',nom:'Dos floreros de vidrio',precio:10000,nota:'los dos',uso:'Buen estado',estado:'disponible',
  det:['Uno transparente con relieve y uno verde con burbujas','Medidas: por confirmar'],
  fotos:[['img/dec-08-a.jpg','Florero transparente'],['img/dec-08-b.jpg','Florero verde']]},
-{cod:'DEC-09',cat:'Decoración',nom:'Pantalla de lámpara colgante tejida',precio:3000,uso:'Usada',estado:'disponible',
- det:['Tejido calado color crudo','Solo la pantalla'],
- fotos:[['img/dec-09-a.jpg','Vista lateral'],['img/dec-09-b.jpg','Otra vista'],['img/dec-09-c.jpg','Desde arriba']]},
 {cod:'DOR-11',cat:'Dormitorio',nom:'Canasto de metal para juguetes, con funda TOYS',precio:5000,uso:'Muy usado: la funda está rota junto a un asa',estado:'disponible',
  det:['42 cm de ancho, 47 cm de alto','Estructura de alambre negro con asas','No incluye los juguetes'],
  fotos:[['img/dor-11-a.jpg','Vista frontal'],['img/dor-11-b.jpg','Funda rota junto al asa']]},
@@ -177,9 +174,6 @@ const items=[
 {cod:'COC-13',cat:'Cocina',nom:'Canasto de picnic de mimbre con tapa',precio:3000,uso:'Usado',estado:'disponible',
  det:['Mimbre con asa y tapa de dos hojas'],
  fotos:[['img/coc-13-a.jpg','Cerrado'],['img/coc-13-b.jpg','Abierto'],['img/coc-13-c.jpg','Desde arriba']]},
-{cod:'COC-14',cat:'Cocina',nom:'Dispensador de bebidas de vidrio chico, con soporte',precio:5000,uso:'Usado',estado:'disponible',
- det:['Frasco de vidrio con llave y soporte negro de metal','Marca Quality Glassware'],
- fotos:[['img/coc-14-a.jpg','Vista general']]},
 {cod:'COM-02',cat:'Comedor',nom:'Silla estilo Wishbone, réplica',precio:35000,uni:'c/u',libres:2,dos:60000,uso:'Usadas, necesitan limpieza',estado:'disponible',
  det:['Similares nuevas: desde $79.990','Medidas: por confirmar'],
  fotos:[['img/com-02-a.jpg','Las dos sillas']]},
@@ -227,26 +221,26 @@ const items=[
  det:['Talla toddler, para niños más grandes','Con capucha y bolsa de transporte','Tela tejida gris con diseño de nubes','La Neko Switch Toddler nueva cuesta €179 a €189 en Europa'],
  fotos:[['img/dor-12-a.jpg','Mochila y bolsa'],['img/dor-12-b.jpg','Bolsa de transporte']],
  link:[['https://www.babymaxi.com/es/collections/neko-switch-toddler','Ver la Neko Switch Toddler']]},
-{cod:'DOR-13',cat:'Dormitorio',nom:'Cuna corral Yamp con colchón',precio:25000,uso:'Usada: la malla tiene algunas manchas',estado:'disponible',
+{cod:'DOR-13',cat:'Dormitorio',nom:'Cuna corral Yamp con colchón',precio:20000,uso:'Usada: la malla tiene algunas manchas',estado:'disponible',
  det:['77 × 77 cm, 100 cm de alto','Incluye colchón','Con ruedas, se pliega para guardar','Una cuna corral Yamp nueva cuesta desde $49.990 en oferta'],
  fotos:[['img/dor-13-a.jpg','Vista general'],['img/dor-13-b.jpg','Otra vista'],['img/dor-13-c.jpg','Costado'],['img/dor-13-d.jpg','Plegada en su bolso']],
  link:[['https://www.falabella.com/falabella-cl/product/883507343/Cuna-Pack-And-Play-Lima-Negro-Yamp/883507343','Ver una cuna Yamp nueva en Falabella']]},
-{cod:'DOR-14',cat:'Dormitorio',nom:'Alfombra de juego antigolpes, gris con espigas',precio:20000,uso:'Usada',estado:'disponible',
- det:['PVC lavable, gris con diseño de espigas blancas','150 × 100 cm','Alfombras de juego nuevas más grandes, de 180 × 200 cm, desde $29.499'],
+{cod:'DOR-14',cat:'Dormitorio',nom:'Playmat plegable y transportable, gris con espigas',precio:20000,uso:'Usada',estado:'disponible',
+ det:['Sirve como alfombra de juego o como manta de picnic','PVC lavable, gris con diseño de espigas blancas','150 × 100 cm','Alfombras de juego nuevas más grandes, de 180 × 200 cm, desde $29.499'],
  fotos:[['img/dor-14-a.jpg','En el dormitorio']],
  link:[['https://www.falabella.com/falabella-cl/product/144275510/Alfombra-Antigolpes-Reversible-Plegable-180x200-Paseo/144275511','Ver una alfombra de juego nueva en Falabella']]},
 {cod:'DOR-15',cat:'Dormitorio',nom:'2 sacos de dormir infantiles Quechua MH100 Junior',precio:8000,uni:'c/u',libres:2,masc:true,dos:15000,uso:'Usados',estado:'disponible',
  det:['Decathlon, para 10 °C','Para niños de 115 a 155 cm de altura','Uno azul petróleo y uno morado','Nuevo cuesta unos 35 dólares canadienses (cerca de $24.000) cada uno'],
  fotos:[['img/dor-15-a.jpg','Los dos sacos'],['img/dor-15-b.jpg','Saco azul petróleo'],['img/dor-15-c.jpg','Saco morado']],
  link:[['https://decathlon.ca/en/p/8618887/kids-camping-sleeping-bag-mh-100-blue','Ver el saco en Decathlon']]},
-{cod:'DOR-16',cat:'Dormitorio',nom:'Coche doble para hermanos Cybex Twinyx',precio:60000,uso:'Usado',estado:'disponible',
+{cod:'DOR-16',cat:'Dormitorio',nom:'Coche doble para hermanos Cybex Twinyx',precio:50000,uso:'Usado',estado:'disponible',
  det:['Coche paraguas doble, de lado a lado','Se pliega','Marca Cybex'],
  fotos:[['img/dor-16-a.jpg','Vista frontal'],['img/dor-16-b.jpg','Otra vista'],['img/dor-16-c.jpg','Etiqueta Twinyx']]},
 {cod:'DOR-17',cat:'Dormitorio',nom:'Baranda de seguridad para cama Kidscool',precio:10000,uso:'Usada',estado:'disponible',
  det:['Malla con marco abatible, para que el niño no se caiga de la cama','Una baranda Kidscool nueva cuesta $32.990 en oferta'],
  fotos:[['img/dor-17-a.jpg','Vista completa'],['img/dor-17-b.jpg','Logo Kidscool']],
  link:[['https://simple.ripley.cl/baranda-kidscool-protectora-celeste-2000355161485p','Ver una baranda Kidscool en Ripley']]},
-{cod:'DOR-08',cat:'Dormitorio',nom:'Carrito organizador de bambú y metal',precio:15000,uso:'Usado',estado:'disponible',
+{cod:'DOR-08',cat:'Dormitorio',nom:'Carrito organizador de bambú y metal',precio:10000,uso:'Usado',estado:'disponible',
  det:['Tres niveles, con ruedas'],
  fotos:[['img/dor-08-a.jpg','Vista general']]},
 {cod:'ESC-01',cat:'Escritorio',nom:'Escritorio infantil IKEA completo',precio:80000,partes:['ESC-02','ESC-08','ESC-03','ESC-04','ESC-05'],nuevo:164960,uso:'Buen estado',estado:'disponible',
@@ -264,11 +258,11 @@ const items=[
  det:['56 × 56 cm, asiento regulable entre 38 y 49 cm','Giratoria. Incluye el cojín turquesa'],
  fotos:[['img/esc-03-a.jpg','Silla con cojín']],
  link:[[IK+'p/loberget-sibben-silla-para-escritorio-infantil-blanco-s59337670/','Ver la silla en IKEA']]},
-{cod:'ESC-04',cat:'Escritorio',nom:'Lámpara de escritorio RANARP, IKEA',precio:18000,nuevo:34990,uso:'Como nuevo',estado:'disponible',
+{cod:'ESC-04',cat:'Escritorio',nom:'Lámpara de escritorio RANARP, IKEA',precio:15000,nuevo:34990,uso:'Como nuevo',estado:'disponible',
  det:['42 cm de alto, pantalla de 19 cm','Color hueso con detalles en tono bronce','Brazo y pantalla orientables'],
  fotos:[['img/esc-04-a.jpg','Lámpara']],
  link:[[IK+'p/ranarp-lampara-de-escritorio-color-hueso-40523549/','Ver la lámpara en IKEA']]},
-{cod:'ESC-05',cat:'Escritorio',nom:'Apoyapiés ergonómico ÖVNING, IKEA',precio:10000,nuevo:21990,uso:'Buen estado',estado:'disponible',
+{cod:'ESC-05',cat:'Escritorio',nom:'Apoyapiés ergonómico ÖVNING, IKEA',precio:7000,nuevo:21990,uso:'Buen estado',estado:'disponible',
  det:['38 × 32 cm, 18 cm de alto'],
  fotos:[['img/esc-05-a.jpg','Apoyapiés']],
  link:[[IK+'p/oevning-apoyapies-ergonomico-00552020/','Ver el apoyapiés en IKEA']]},
@@ -276,7 +270,7 @@ const items=[
  det:['111 × 39 cm, 77 cm de alto','Dos espacios de almacenaje al costado','No incluye los libros'],
  fotos:[['img/esc-07-a.jpg','Vista frontal']],
  link:[[IK+'p/kallax-escritorio-blanco-30582445/','Ver el escritorio en IKEA']]},
-{cod:'ESC-06',cat:'Escritorio',nom:'Organizador de pared SKÅDIS con accesorios, IKEA',precio:15000,uni:'c/u',libres:2,nuevo:34000,uso:'Buen estado',estado:'disponible',
+{cod:'ESC-06',cat:'Escritorio',nom:'Organizador de pared SKÅDIS con accesorios, IKEA',precio:12000,uni:'c/u',libres:2,nuevo:34000,uso:'Buen estado',estado:'disponible',
  det:['76 × 56 cm','Con bandejas, recipientes, clips, ganchos y rieles','Valor nuevo estimado: tablero $16.990 más accesorios','No incluye los objetos guardados'],
  fotos:[['img/esc-06-a.jpg','Tablero retocado']],
  link:[[IK+'p/skadis-organizador-de-pared-blanco-10321618/','Ver el tablero en IKEA'],[IK+'p/skadis-set-organizador-de-pared-blanco-s09284669/','Ver un set con accesorios en IKEA']]},
@@ -336,7 +330,7 @@ const extra=i=>{
  return o};
 const draw=()=>{
  nav.innerHTML=cats.length<2?'':['Todo',...cats].map(c=>`<button data-c="${c}" aria-pressed="${c===sel}">${c}</button>`).join('');
- g.innerHTML=items.filter(i=>sel==='Todo'||i.cat===sel).map(i=>`<article class="${i.estado}"><div class="ph" tabindex="0" role="group" aria-label="Fotos de ${i.nom}">${i.fotos.length?'':'<div class="sin">Foto pendiente.<br>Pídala por WhatsApp.</div>'}${i.fotos.map(f=>`<figure><img src="${f[0]}" alt="${i.nom}: ${f[1]}"><figcaption>${f[2]||'Foto real'}. ${f[1]}</figcaption></figure>`).join('')}</div>
+ g.innerHTML=items.filter(i=>sel==='Todo'||i.cat===sel).map(i=>`<article class="${i.estado}"><div class="ph" tabindex="0" role="group" aria-label="Fotos de ${i.nom}">${i.fotos.length?'':'<div class="sin">Foto pendiente.<br>Pídala por WhatsApp.</div>'}${i.fotos.map(f=>`<figure><img src="${f[0]}" alt="${i.nom}: ${f[1]}"><figcaption>${f[2]?f[2]+'. ':''}${f[1]}</figcaption></figure>`).join('')}</div>
  <div class="top"><span class="cod">${i.cod}</span><span class="st">${EST[i.estado]}</span></div><h2>${i.nom}</h2>
  <div class="pr">${$(i.precio)}${i.uni?' '+i.uni:''}${i.nota?`<small>${i.nota}</small>`:''}</div>${i.nuevo&&i.precio&&i.precio<i.nuevo?`<p class="ref">Nuevo: ${$(i.nuevo)}${i.uni?' '+i.uni:''}. <b>${Math.round(100-i.precio/i.nuevo*100)} % menos</b></p>`:''}${i.alt&&abierto(i)?`<div class="alt"><div class="pr">${$(i.alt.precio)}<small>${i.alt.nota}</small></div><p>${i.alt.txt}</p></div>`:''}<p class="uso">Estado: <b>${i.uso}</b></p><ul>${[...extra(i),...i.det].map(d=>`<li>${d}</li>`).join('')}${(i.link?(Array.isArray(i.link[0])?i.link:[i.link]):[]).map(l=>`<li><a href="${l[0]}" target="_blank" rel="noopener">${l[1]}</a></li>`).join('')}</ul>
  ${!abierto(i)?'':`<button class="pri" data-m="${i.cod}">Me interesa</button>`}</article>`).join('')};
