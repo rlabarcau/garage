@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Venta por mudanza</title>
+<meta name="claude:search" content="Catálogo de venta de muebles y artículos usados por mudanza. Cada artículo tiene código, fotos, medidas, precio, precio de referencia, estado de uso y disponibilidad: disponible, reservado o vendido. Fondo blanco con encabezado amarillo. También: venta de garage, feria de las pulgas.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1c1a17;--mut:#625d55;--sun:#ffd23f;--teal:#0b6b62;--line:#dedbd5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--sun);padding:26px max(5vw,16px) 24px}
+h1{font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0 0 8px;font-weight:700}
+header p{margin:0;max-width:60ch}
+main{padding:24px max(5vw,16px) 56px;max-width:1240px;margin:auto}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}nav:empty{display:none}
+button{font:500 16px Outfit,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+#g{display:grid;gap:36px 28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+article{max-width:560px}
+.ph{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;border-radius:14px;scrollbar-width:thin}
+.ph figure{flex:0 0 100%;margin:0;position:relative;scroll-snap-align:start}figcaption{position:absolute;left:10px;bottom:10px;background:#fff;border-radius:6px;padding:2px 9px;font-size:14px}.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#f3f3f1}
+.top{display:flex;justify-content:space-between;align-items:center;margin:12px 0 4px}
+.cod{font-weight:700;background:var(--ink);color:#fff;border-radius:6px;padding:2px 10px}
+.st{font-weight:500;color:var(--teal)}.reservado .st{color:#9a5200}.vendido .st{color:#a3231b}
+.incompleto .st{color:var(--mut)}.vendido .ph,.incompleto .ph{opacity:.45}
+#av{margin:0 0 20px;padding:10px 14px;border:1px solid var(--line);border-radius:10px}
+h2{font-size:22px;line-height:1.2;margin:6px 0 2px}
+.pr{font-size:32px;font-weight:700;line-height:1.2}.pr small{font-size:16px;font-weight:400;color:var(--mut);margin-left:8px;white-space:nowrap}
+a{color:var(--teal)}ul{margin:8px 0 14px;padding:0;list-style:none;color:var(--mut)}li{border-top:1px solid var(--line);padding:6px 0}
+.ref,.uso{margin:2px 0;color:var(--mut)}.ref b{color:var(--teal)}.uso b{color:var(--ink)}
+</style></head><body>
+<header><h1>Venta por mudanza</h1><p>Muebles y artículos usados. Para consultar, indique el código del artículo. Las fotos son reales, con el fondo editado.</p></header>
+<main><p id="av" role="status" hidden>No se pudieron actualizar los precios y la disponibilidad. Confírmelos al consultar.</p><nav id="nav" aria-label="Categorías"></nav><div id="g"></div></main>
+<script>{
+// Dirección CSV de la planilla pública "Catálogo web". Columnas: Código, Precio, Precio por las 2, Estado, Unidades libres.
+// Vacía: el sitio muestra los datos escritos abajo.
+const HOJA='';
+// La planilla reemplaza precio, dos (precio por las 2), estado y libres. Lo escrito aquí es el respaldo.
+// estado: disponible | reservado | vendido | incompleto
+// par: [código, texto, precio por ambos]. partes: artículos del conjunto
+// uso: Nuevo | Como nuevo | Buen estado | Con marcas de uso
+const items=[
+{cod:'DOR-01',cat:'Dormitorio',nom:'Cómoda Kelu de 6 cajones',precio:150000,nuevo:380000,uso:'Buen estado',estado:'disponible',
+ det:['Largo: 150 cm. Alto y fondo: pendiente','Madera y frentes blancos, cajones con correderas metálicas','Marcas de uso en el canto superior (ver foto 3)'],
+ fotos:[['img/dor-01-a.jpg','Vista frontal'],['img/dor-01-b.jpg','Vista lateral'],['img/dor-01-c.jpg','Detalle de las marcas en el canto']]},
+{cod:'DOR-02',cat:'Dormitorio',nom:'Repisa de mañío y cuero, Abeja Reina',precio:20000,uni:'c/u',libres:2,dos:35000,nuevo:47900,uso:'Buen estado',estado:'disponible',
+ det:['60 cm de largo × 21 cm de fondo','Madera de mañío con correas de cuero'],
+ fotos:[['img/dor-02-a.jpg','Vista frontal, retocada'],['img/dor-02-b.jpg','Veta de la madera, por debajo']],
+ link:[['https://abejareina.cl/products/repisas-cuero','Ver foto y precio en Abeja Reina']]},
+{cod:'DOR-03',cat:'Dormitorio',nom:'Lámpara colgante de macramé',precio:30000,uso:'Buen estado',estado:'disponible',
+ det:['Valor original: pendiente. Similares nuevas, hechas a mano: $65.000 a $80.000','Hecha a mano por encargo, con dos niveles de flecos','Diámetro: pendiente'],
+ fotos:[['img/dor-03-a.jpg','Apagada'],['img/dor-03-b.jpg','Encendida']],
+ link:[['https://karunstore.cl/products/lampara-de-techo-nadia','Ver una lámpara similar de tienda']]},
+{cod:'DOR-04',cat:'Dormitorio',nom:'Cama Montessori ensamblable Olinalá, con colchón y cubrecolchón',precio:110000,nota:'paquete completo',uso:'Cama con marcas de uso, colchón nuevo',estado:'disponible',
+ det:['Solo la cama, sin colchón: $80.000','Valor original de la cama: pendiente','Colchón Drimkip Bebé nuevo, 70 × 140 cm (en tienda: $46.990)','Cubrecolchón Rosen repelente al agua (en tienda: $27.990)','Cama infantil baja, de madera, con baranda y piezas que se ensamblan (ver foto 2)','Marcas de uso en la madera (ver foto 3)','No incluye ropa de cama ni almohada'],
+ fotos:[['img/dor-04-a.jpg','Vista general'],['img/dor-04-d.jpg','Baranda y piezas ensambladas'],['img/dor-04-b.jpg','Frente y estado de la madera'],['img/dor-04-c.jpg','Etiqueta del colchón']],
+ link:[['https://paris.cl/colchon-cuna-bebe-70-x-140-cm-drimkip-937146999.html','Ver foto del colchón en tienda'],['https://www.paris.cl/cubre-colchon-rosen-aqua-repelent-new-cuna-70x140-cm-MKYX7E6XHD.html','Ver foto del cubrecolchón en tienda'],['https://www.petitgarage.cl/products/pg5232-cama-montessori-colchon-marca-olinala-diseno-y-emma','Ver otra cama usada de la misma marca y medida']]},
+{cod:'DOR-05',cat:'Dormitorio',nom:'Velador, librero y organizador Olinalá',precio:45000,uso:'Buen estado',estado:'disponible',
+ det:['Valor original: pendiente. Modelo que ya no se vende','Tres niveles, en madera clara, con piezas que se ensamblan','Medidas: pendiente','No incluye las cajas, el canasto, la planta ni los adornos'],
+ fotos:[['img/dor-05-a.jpg','Vista frontal']]},
+{cod:'DOR-06',cat:'Dormitorio',nom:'Cama de 1 plaza con base y colchón',precio:40000,par:['DOR-07','Con el topper DOR-07',55000],uso:'Buen estado',estado:'disponible',
+ det:['Valor original y marca: pendiente','Base y colchón tapizados en gris','No incluye ropa de cama, almohadas ni cojines'],
+ fotos:[['img/dor-06-a.jpg','Vista general'],['img/dor-06-b.jpg','Base y colchón, con el topper encima']]},
+{cod:'DOR-07',cat:'Dormitorio',nom:'Emma Flip Topper de 1 plaza',precio:20000,nuevo:89995,par:['DOR-06','Con la cama DOR-06',55000],uso:'Buen estado',estado:'disponible',
+ det:['90 × 190 cm, 6 cm de alto','Reversible: un lado firme y otro suave','Funda lavable'],
+ fotos:[['img/dor-07-a.jpg','Superficie del topper'],['img/dor-06-b.jpg','Topper sobre el colchón']],
+ link:[['https://www.emma-colchon.cl/product/cl-emma-topper/','Ver el topper en Emma']]},
+{cod:'ESC-01',cat:'Escritorio',nom:'Conjunto de escritorio IKEA completo',precio:60000,partes:['ESC-02','ESC-03','ESC-04','ESC-05'],nuevo:164960,uso:'Buen estado',estado:'disponible',
+ det:['Incluye ESC-02, ESC-03, ESC-04 y ESC-05','No incluye los objetos guardados en el organizador'],
+ fotos:[['img/esc-01-a.jpg','Conjunto completo']]},
+{cod:'ESC-02',cat:'Escritorio',nom:'Escritorio PÅHL con organizador SKÅDIS, IKEA',precio:40000,nuevo:80990,uso:'Buen estado',estado:'disponible',
+ det:['Escritorio blanco de 96 × 58 cm, con altura regulable','Organizador con bandeja, recipientes y ganchos, fijado al escritorio','Valor nuevo: escritorio $70.000 y tablero $10.990, sin contar los accesorios','No incluye los objetos guardados en el organizador'],
+ fotos:[['img/esc-02-a.jpg','La lámpara se vende aparte'],['img/esc-02-b.jpg','Organizador, retocada'],['img/esc-01-a.jpg','Escritorio con sus patas']],
+ link:[['https://www.ikea.com/cl/es/cat/escritorios-infantiles-24714/','Ver escritorios PÅHL en IKEA'],['https://www.ikea.com/cl/es/p/skadis-organizador-de-pared-blanco-50320805/','Ver el organizador en IKEA']]},
+{cod:'ESC-03',cat:'Escritorio',nom:'Silla infantil LOBERGET con cojín turquesa, IKEA',precio:12000,nuevo:26990,uso:'Buen estado',estado:'disponible',
+ det:['Silla giratoria con altura regulable','Incluye el cojín turquesa'],
+ fotos:[['img/esc-03-a.jpg','Silla con cojín']],
+ link:[['https://www.ikea.com/cl/es/p/loberget-sibben-silla-para-escritorio-infantil-blanco-s59337670/','Ver la silla en IKEA']]},
+{cod:'ESC-04',cat:'Escritorio',nom:'Lámpara de escritorio RANARP, IKEA',precio:15000,nuevo:34990,uso:'Como nuevo',estado:'disponible',
+ det:['Color hueso con detalles en tono bronce','Brazo y pantalla orientables','Alto: 42 cm. Pantalla: 19 cm de diámetro'],
+ fotos:[['img/esc-04-a.jpg','Lámpara']],
+ link:[['https://www.ikea.com/cl/es/p/ranarp-lampara-de-escritorio-color-hueso-40523549/','Ver la lámpara en IKEA']]},
+{cod:'ESC-05',cat:'Escritorio',nom:'Apoyapiés ergonómico ÖVNING, IKEA',precio:7000,nuevo:21990,uso:'Buen estado',estado:'disponible',
+ det:['38 × 32 cm, 18 cm de alto'],
+ fotos:[['img/esc-05-a.jpg','Apoyapiés']],
+ link:[['https://www.ikea.com/cl/es/p/oevning-apoyapies-ergonomico-00552020/','Ver el apoyapiés en IKEA']]},
+{cod:'ESC-06',cat:'Escritorio',nom:'Organizador de pared SKÅDIS con accesorios, IKEA',precio:15000,nuevo:34000,uso:'Buen estado',estado:'disponible',
+ det:['Tablero blanco de 76 × 56 cm','Con bandejas, recipientes, clips, ganchos y rieles','Valor nuevo estimado: tablero $16.990 más accesorios','No incluye los objetos guardados'],
+ fotos:[['img/esc-06-a.jpg','Tablero retocado']],
+ link:[['https://www.ikea.com/cl/es/p/skadis-organizador-de-pared-blanco-10321618/','Ver el tablero en IKEA'],['https://www.ikea.com/cl/es/p/skadis-set-organizador-de-pared-blanco-s09284669/','Ver un set con accesorios en IKEA']]},
+{cod:'ESC-07',cat:'Escritorio',nom:'Escritorio KALLAX blanco, IKEA',precio:25000,nuevo:59990,uso:'Buen estado',estado:'disponible',
+ det:['111 × 39 cm','Dos espacios de almacenaje al costado','Caja de tela: por confirmar','No incluye los libros'],
+ fotos:[['img/esc-07-a.jpg','Vista frontal']],
+ link:[['https://www.ikea.com/cl/es/p/kallax-escritorio-blanco-30582445/','Ver el escritorio en IKEA']]},
+{cod:'ELE-01',cat:'Electro',nom:'Panel calefactor eléctrico Thörben con wifi y ruedas',precio:45000,nuevo:129990,uso:'Buen estado, con marcas de uso',estado:'disponible',
+ det:['Modelo por confirmar, similar al Thor IRP 1000','Control por wifi y soporte con ruedas','Marcas superficiales en las patas y la cubierta'],
+ fotos:[['img/ele-01-a.jpg','Vista frontal']],
+ link:[['https://thorbenstore.cl/products/https-thorbenstore-cl-products-panel-electrico-thor-irp-1000-wifi','Ver fotos y precio en la tienda Thörben']]},
+{cod:'ELE-02',cat:'Electro',nom:'Televisor AOC con marco tipo cuadro',precio:null,uso:'Buen estado',estado:'disponible',
+ det:['Pulgadas y modelo: pendiente','Valor original: pendiente','Marco desmontable color madera clara','Pantalla mate'],
+ fotos:[['img/ele-02-a.jpg','Vista frontal'],['img/ele-02-b.jpg','Detalle del marco desmontable']]},
+{cod:'ELE-03',cat:'Electro',nom:'Aspiradora de arrastre Thomas',precio:35000,nuevo:99990,uso:'Buen estado',estado:'disponible',
+ det:['Modelo por confirmar, similar a la TH-2230 de 2200 W','Potencia regulable según tipo de piso','Tubo de acero, manguera y cepillo de piso'],
+ fotos:[['img/ele-03-a.jpg','Vista completa'],['img/ele-03-b.jpg','Panel de control']],
+ link:[['https://www.thomas.cl/thomas/aspiradora-th-2230.html','Ver fotos y precio en la tienda Thomas']]},
+{cod:'COC-01',cat:'Cocina',nom:'Tostadora Ursus Trotter para 4 panes',precio:15000,nuevo:45990,uso:'Buen estado, con marcas de uso',estado:'disponible',
+ det:['Modelo por confirmar, similar a la UT-ECKART4','Acero inoxidable, con dos controles independientes','Funciones de descongelar, recalentar y cancelar'],
+ fotos:[['img/coc-01-a.jpg','Vista general']],
+ link:[['https://www.lider.cl/v/productos-trotter','Ver el modelo similar y su precio en Lider']]},
+{cod:'COC-02',cat:'Cocina',nom:'Cafetera Nespresso Inissia negra',precio:35000,nuevo:74990,uso:'Buen estado',estado:'disponible',
+ det:['Precio normal en tienda: $139.990; en oferta: $74.990','Usa cápsulas Nespresso, línea Original','12 cm de ancho, 23 cm de alto y 32 cm de fondo'],
+ fotos:[['img/coc-02-a.jpg','Vista general']],
+ link:[['https://www.falabella.com/falabella-cl/product/144960231/cafetera-nespresso-inissia-0-7-l-1260-w-negro/144960232','Ver fotos y precio en Falabella']]},
+{cod:'COC-03',cat:'Cocina',nom:'Microondas Samsung 23 litros',precio:40000,nuevo:74990,uso:'Buen estado',estado:'disponible',
+ det:['Precio normal en tienda: $139.990; en oferta: $74.990','Modelo por confirmar, similar al MS23DG4504ATZS','Descongelado rápido, cocción automática y seguro para niños','49 cm de ancho, 27,5 cm de alto y 38 cm de fondo'],
+ fotos:[['img/coc-03-a.jpg','Se quitaron los reflejos de la puerta']],
+ link:[['https://www.paris.cl/microondas-con-quick-defrost-23-litros-764322999.html','Ver fotos y precio en Paris']]},
+{cod:'COM-01',cat:'Comedor',nom:'Silla KRYLBO beige oscuro, IKEA',precio:25000,nuevo:69990,uso:'Buen estado',estado:'disponible',
+ det:['Asiento y respaldo tapizados, patas de acero','75 cm de alto, asiento a 49 cm del suelo'],
+ fotos:[['img/com-01-a.jpg','Vista frontal']],
+ link:[['https://www.ikea.com/cl/es/p/krylbo-silla-tonerud-beige-oscuro-60566745/','Ver la silla en IKEA']]},
+{cod:'DEC-01',cat:'Decoración',nom:'Escalera decorativa de bambú pintado',precio:20000,uso:'Buen estado, con desgaste natural',estado:'disponible',
+ det:['Valor original: pendiente. Similares nuevas: $49.900 a $78.500','Cinco peldaños, para colgar mantas o toallas','Bambú pintado blanco, con terminación gastada','Tiene una grieta a lo largo de un lado','Medidas: pendiente','No incluye las mantas. Uso decorativo, no es para subirse'],
+ fotos:[['img/dec-01-a.jpg','Vista frontal'],['img/dec-01-b.jpg','Con mantas, que no se incluyen']],
+ link:[['https://nectardeco.cl/producto/escalera-bamboo-2m/','Ver una escalera similar en tienda']]},
+{cod:'DEC-02',cat:'Decoración',nom:'Lámpara de muro tipo escuadra, con ampolleta',precio:12000,uni:'c/u',libres:2,dos:20000,uso:'Buen estado',estado:'disponible',
+ det:['Valor original: pendiente. Similares nuevas: $23.200 a $32.990','Escuadra de madera, cable forrado en cuerda y portalámpara gris tipo cemento','Incluye ampolleta redonda de filamento','La madera tiene grietas naturales','Medidas: pendiente'],
+ fotos:[['img/dec-02-a.jpg','Retocada']],
+ link:[['https://www.pablodemadera.cl/shop/lampara-muro-modelo-tulle/','Ver una lámpara similar en tienda']]}
+];
+const $=n=>n==null?'Precio por confirmar':'$'+String(n).replace(/\B(?=(\d{3})+$)/g,'.'),cats=[...new Set(items.map(i=>i.cat))],nav=document.getElementById('nav'),g=document.getElementById('g');let sel='Todo';
+const de=c=>items.find(i=>i.cod===c),EST={disponible:'Disponible',reservado:'Reservado',vendido:'Vendido',incompleto:'No disponible'},abierto=i=>i.estado==='disponible'||i.estado==='reservado';
+// Líneas que dependen del precio o de la disponibilidad
+const extra=i=>{
+ const o=[];if(i.estado!=='disponible')return o;
+ if(i.libres===2)o.push('2 unidades disponibles'+(i.dos?'. Las dos por '+$(i.dos):''));
+ if(i.libres===1)o.push('Queda 1 unidad');
+ if(i.par){const p=de(i.par[0]);if(p.estado==='disponible'&&i.precio&&p.precio&&i.par[2]<i.precio+p.precio)o.push(`${i.par[1]}: ${$(i.par[2])} por ambos`)}
+ if(i.partes){const t=i.partes.reduce((a,c)=>a+(de(c).precio??NaN),0);if(t>i.precio)o.push('Por separado suman '+$(t))}
+ return o};
+const draw=()=>{
+ nav.innerHTML=cats.length<2?'':['Todo',...cats].map(c=>`<button data-c="${c}" aria-pressed="${c===sel}">${c}</button>`).join('');
+ g.innerHTML=items.filter(i=>sel==='Todo'||i.cat===sel).map(i=>`<article class="${i.estado}"><div class="ph" tabindex="0" role="group" aria-label="Fotos de ${i.nom}">${i.fotos.map(f=>`<figure><img src="${f[0]}" alt="${i.nom}: ${f[1]}"><figcaption>Foto real. ${f[1]}</figcaption></figure>`).join('')}</div>
+ <div class="top"><span class="cod">${i.cod}</span><span class="st">${EST[i.estado]}</span></div><h2>${i.nom}</h2>
+ <div class="pr">${$(i.precio)}${i.uni?' '+i.uni:''}${i.nota?`<small>${i.nota}</small>`:''}</div>${i.nuevo&&i.precio&&i.precio<i.nuevo?`<p class="ref">Nuevo: ${$(i.nuevo)}${i.uni?' '+i.uni:''}. <b>${Math.round(100-i.precio/i.nuevo*100)} % menos</b></p>`:''}<p class="uso">Estado: <b>${i.uso}</b></p><ul>${[...extra(i),...i.det].map(d=>`<li>${d}</li>`).join('')}${(i.link?(Array.isArray(i.link[0])?i.link:[i.link]):[]).map(l=>`<li><a href="${l[0]}" target="_blank" rel="noopener">${l[1]}</a></li>`).join('')}</ul>
+ ${!abierto(i)?'':`<button data-m="${i.cod}">Copiar mensaje</button>`}</article>`).join('')};
+nav.onclick=e=>{const c=e.target.dataset.c;if(c){sel=c;draw()}};
+g.onclick=async e=>{const m=e.target.dataset.m;if(!m)return;const i=items.find(x=>x.cod===m),t=`Hola, me interesa ${i.cod}, ${i.nom}, ${$(i.precio)}${i.uni?' '+i.uni:''}${i.nota?' ('+i.nota+')':''}. ¿Sigue disponible?`;
+ try{await navigator.clipboard.writeText(t);e.target.textContent='Mensaje copiado'}catch{e.target.textContent='Indique el código '+m}};
+// Lee la planilla. Un valor que no se entiende se ignora y queda el de respaldo.
+const csv=t=>{const f=[[]];let c='',q=false;for(let k=0;k<t.length;k++){const x=t[k];
+ if(q){if(x==='"'){if(t[k+1]==='"'){c+=x;k++}else q=false}else c+=x}
+ else if(x==='"')q=true;else if(x===','){f.at(-1).push(c);c=''}else if(x==='\n'){f.at(-1).push(c);c='';f.push([])}else if(x!=='\r')c+=x}
+ f.at(-1).push(c);return f};
+const pesos=v=>{v=v.trim();if(!v)return null;if(!/^\$?\s*\d[\d.,\s]*$/.test(v))return undefined;return +v.replace(/[.,]\d{1,2}$/,'').replace(/\D/g,'')||undefined};
+const aplicar=t=>{let n=0;for(const [cod='',pr='',dos='',est='',lib='']of csv(t)){
+ const i=de(cod.trim().toUpperCase()),e=est.trim().toLowerCase();if(!i||!Object.hasOwn(EST,e))continue;
+ n++;i.estado=e;const p=pesos(pr),d=pesos(dos);if(p!==undefined)i.precio=p;if(d!==undefined)i.dos=d;
+ if(i.uni&&/^\d+$/.test(lib.trim()))i.libres=+lib}
+ return n};
+const cargar=async()=>{
+ if(!HOJA)return;
+ try{const r=await fetch(HOJA,{cache:'no-store',signal:AbortSignal.timeout(6000)}),t=await r.text();
+  if(!r.ok||aplicar(t)<items.length)throw 0;try{localStorage.setItem('hoja',t)}catch{}}
+ catch{try{aplicar(localStorage.getItem('hoja')||'')}catch{}document.getElementById('av').hidden=false}};
+g.textContent='Cargando artículos…';cargar().then(draw)}</script></body></html>
