@@ -50,7 +50,7 @@ dl{margin:8px 0 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}dt
 // Vacía: el sitio muestra los datos escritos abajo.
 const HOJA='https://docs.google.com/spreadsheets/d/e/2PACX-1vSHlg4megckDDblpwJLbmLW6gxg3DB3xZyKCC67Nq5gDWOoxWOhdSjJklOlHNn8s8HC414zxqsYYP09/pub?gid=1138626445&single=true&output=csv';
 // La planilla reemplaza precio, dos (precio por las 2), estado y libres. Lo escrito aquí es el respaldo.
-// estado: disponible | reservado | vendido | incompleto
+// estado: disponible | reservado | vendido (no se muestra) | incompleto
 // par: [código, texto, precio por ambos]. partes: artículos del conjunto
 // Contacto y cuenta que aparecen al apretar "Me interesa"
 const FONOS=['56962464915','56988994642'];
@@ -68,13 +68,13 @@ const items=[
 {cod:'AUT-02',cat:'Auto',nom:'Kit de herramientas de emergencia para auto',precio:5000,uso:'Usado',estado:'disponible',
  det:['Estuche triangular rígido','Trae cables para pasar corriente, destornilladores, llaves Allen, alicate, dados y cinta'],
  fotos:[['img/aut-02-a.jpg','Abierto'],['img/aut-02-b.jpg','Cerrado']]},
-{cod:'AUT-03',cat:'Auto',nom:'Cadenas para nieve Saga 2819CAM, con rompehielos',precio:15000,uso:'Usado',estado:'disponible',
+{cod:'AUT-03',cat:'Auto',nom:'Cadenas para nieve Saga 2819CAM, con rompehielos',precio:15000,uso:'Usado',estado:'vendido',
  det:['Cadena de 6 mm, par para 2 ruedas','Vienen con bolso y guantes'],
  fotos:[['img/aut-03-a.jpg','En su bolso'],['img/aut-03-b.jpg','Cadenas y guantes'],['img/aut-03-c.jpg','Etiqueta con medidas compatibles']]},
 {cod:'LIV-03',cat:'Living',nom:'Sofá modular Blokids con base de madera',precio:150000,nuevo:240000,uso:'Usado',estado:'disponible',
  det:['160 × 80 cm, 54 cm de alto sin la base','Gris oscuro. Se arma y desarma para jugar'],
  fotos:[['img/liv-03-base.jpg','Con su base de madera']]},
-{cod:'ELE-02',cat:'Electro',nom:'Televisor TCL de 55 pulgadas, QLED Art TV A300W',precio:280000,nuevo:499990,uso:'Nuevo',estado:'disponible',
+{cod:'ELE-02',cat:'Electro',nom:'Televisor TCL de 55 pulgadas, QLED Art TV A300W',precio:280000,nuevo:499990,uso:'Nuevo',estado:'vendido',
  det:['123 × 72 cm, 2,8 cm de fondo','Modo arte: muestra cuadros cuando no se usa'],
  fotos:[['img/ele-02-a.jpg','Vista frontal'],['img/ele-02-c.jpg','Modo arte',R],['img/ele-02-b.jpg','Detalle del marco desmontable']]},
 {cod:'DOR-01',cat:'Dormitorio',nom:'Cómoda Kelu de 6 cajones',precio:150000,nuevo:380000,uso:'Usado',estado:'disponible',
@@ -125,19 +125,19 @@ const items=[
 {cod:'COC-06',cat:'Cocina',nom:'Hielera de acero inoxidable con tapa',precio:5000,uso:'Usado',estado:'disponible',
  det:['Con asa, tapa y rejilla de escurrido'],
  fotos:[['img/coc-06-a.jpg','Cerrada'],['img/coc-06-b.jpg','Interior con rejilla']]},
-{cod:'COC-07',cat:'Cocina',nom:'Set de 6 vasos chicos Gallito, vidrio con relieve',precio:4000,nota:'los 6',uso:'Usado',estado:'disponible',
+{cod:'COC-07',cat:'Cocina',nom:'Set de 6 vasos chicos Gallito, vidrio con relieve',precio:4000,nota:'los 6',uso:'Usado',estado:'vendido',
  det:['Vidrio con relieve de gallo y diamantes'],
  fotos:[['img/coc-07-v2.jpg','Los 6 vasos']]},
 {cod:'COC-08',cat:'Cocina',nom:'Set de 6 tazones rosados, IKEA',precio:7000,nota:'los 6',uso:'Usado',estado:'disponible',
  det:['Gres esmaltado rosado'],
  fotos:[['img/coc-08-a.jpg','Los 6 tazones'],['img/coc-08-b.jpg','Otra vista']]},
-{cod:'COC-09',cat:'Cocina',nom:'Set de 6 copas Libélula, La Rochère',precio:15000,nota:'las 6',uso:'Usado',estado:'disponible',
+{cod:'COC-09',cat:'Cocina',nom:'Set de 6 copas Libélula, La Rochère',precio:15000,nota:'las 6',uso:'Usado',estado:'vendido',
  det:['Vidrio francés con relieve de libélula'],
  fotos:[['img/coc-09-v2b.jpg','Las 6 copas'],['img/coc-09-v2a.jpg','Detalle del relieve']]},
 {cod:'COC-10',cat:'Cocina',nom:'12 tazas de vidrio IKEA: 8 grandes y 4 de café',precio:10000,nota:'las 12',uso:'Usado',estado:'disponible',
  det:['Vidrio transparente con asa'],
  fotos:[['img/coc-10-c.jpg','Las 12 tazas'],['img/coc-10-b.jpg','Otra vista']]},
-{cod:'DEC-08',cat:'Decoración',nom:'Dos floreros de vidrio',precio:10000,nota:'los dos',uso:'Usado',estado:'disponible',
+{cod:'DEC-08',cat:'Decoración',nom:'Dos floreros de vidrio',precio:10000,nota:'los dos',uso:'Usado',estado:'vendido',
  det:['Uno transparente con relieve y uno verde con burbujas'],
  fotos:[['img/dec-08-a.jpg','Florero transparente'],['img/dec-08-b.jpg','Florero verde']]},
 {cod:'DOR-11',cat:'Dormitorio',nom:'Canasto de metal para juguetes, con funda TOYS',precio:5000,uso:'Usado',estado:'disponible',
@@ -149,10 +149,10 @@ const items=[
 {cod:'COC-11',cat:'Cocina',nom:'Minipimer Oster 250 W con picador',precio:10000,uso:'Usado',estado:'disponible',
  det:['Batidora de inmersión con vaso picador y su cuchilla'],
  fotos:[['img/coc-11-a.jpg','Minipimer, picador y accesorios'],['img/coc-11-b.jpg','Modelo Oster 2612',T]]},
-{cod:'COC-12',cat:'Cocina',nom:'Dispensador de bebidas Kilner Original, 8 litros',precio:8000,uso:'Usado',estado:'disponible',
+{cod:'COC-12',cat:'Cocina',nom:'Dispensador de bebidas Kilner Original, 8 litros',precio:8000,uso:'Usado',estado:'vendido',
  det:['Capacidad: 8 litros','Frasco de vidrio con llave y soporte de metal'],
  fotos:[['img/coc-12-a.jpg','Vista general'],['img/coc-12-b.jpg','Sello Kilner']]},
-{cod:'COM-02',cat:'Comedor',nom:'Silla estilo Wishbone, réplica',precio:35000,uni:'c/u',libres:2,dos:60000,uso:'Usado',estado:'disponible',
+{cod:'COM-02',cat:'Comedor',nom:'Silla estilo Wishbone, réplica',precio:35000,uni:'c/u',libres:2,dos:60000,uso:'Usado',estado:'vendido',
  det:[],
  fotos:[['img/com-02-a.jpg','Las dos sillas']]},
 {cod:'COM-01',cat:'Comedor',nom:'Silla KRYLBO beige oscuro, IKEA',precio:15000,nuevo:69990,uso:'Usado',estado:'disponible',
@@ -164,7 +164,7 @@ const items=[
 {cod:'MUE-02',cat:'Muebles',nom:'Librero BILLY efecto roble, IKEA',precio:40000,uni:'c/u',libres:2,masc:true,dos:70000,nuevo:79990,uso:'Usado',estado:'disponible',
  det:['80 × 28 cm, 202 cm de alto'],
  fotos:[['img/mue-02-b.jpg','Modelo BILLY efecto roble',T]]},
-{cod:'MUE-01',cat:'Muebles',nom:'Zapatero BISSA de 2 compartimentos, IKEA',precio:15000,nuevo:39990,uso:'Usado',estado:'disponible',
+{cod:'MUE-01',cat:'Muebles',nom:'Zapatero BISSA de 2 compartimentos, IKEA',precio:15000,nuevo:39990,uso:'Usado',estado:'vendido',
  det:['49 × 28 cm, 93 cm de alto'],
  fotos:[['img/mue-01-a.jpg','Vista frontal'],['img/mue-01-b.jpg','Modelo BISSA',T]]},
 {cod:'DOR-03',cat:'Dormitorio',nom:'Lámpara colgante de macramé',precio:20000,uso:'Usado',estado:'disponible',
@@ -194,13 +194,13 @@ const items=[
 {cod:'DOR-13',cat:'Dormitorio',nom:'Cuna corral Yamp con colchón',precio:20000,uso:'Usado',estado:'disponible',
  det:['77 × 77 cm, 100 cm de alto','Incluye colchón'],
  fotos:[['img/dor-13-a.jpg','Vista general'],['img/dor-13-b.jpg','Otra vista'],['img/dor-13-c.jpg','Costado'],['img/dor-13-d.jpg','Plegada en su bolso']]},
-{cod:'DOR-14',cat:'Dormitorio',nom:'Playmat plegable, transportable',precio:20000,uso:'Usado',estado:'disponible',
+{cod:'DOR-14',cat:'Dormitorio',nom:'Playmat plegable, transportable',precio:20000,uso:'Usado',estado:'vendido',
  det:['150 × 100 cm'],
  fotos:[['img/dor-14-a.jpg','Playmat']]},
 {cod:'DOR-16',cat:'Dormitorio',nom:'Coche doble para hermanos Cybex Twinyx',precio:50000,uso:'Usado',estado:'disponible',
  det:['Coche paraguas doble, de lado a lado','Se pliega'],
  fotos:[['img/dor-16-a.jpg','Vista frontal'],['img/dor-16-b.jpg','Otra vista'],['img/dor-16-c.jpg','Etiqueta Twinyx']]},
-{cod:'DOR-17',cat:'Dormitorio',nom:'Baranda de seguridad para cama Kidscool',precio:10000,uso:'Usado',estado:'disponible',
+{cod:'DOR-17',cat:'Dormitorio',nom:'Baranda de seguridad para cama Kidscool',precio:10000,uso:'Usado',estado:'vendido',
  det:['Malla con marco abatible, para que el niño no se caiga de la cama'],
  fotos:[['img/dor-17-a.jpg','Vista completa'],['img/dor-17-b.jpg','Logo Kidscool']]},
 {cod:'DOR-08',cat:'Dormitorio',nom:'Carrito organizador de bambú y metal',precio:10000,uso:'Usado',estado:'disponible',
@@ -230,7 +230,7 @@ const items=[
 {cod:'ESC-06',cat:'Escritorio',nom:'Organizador de pared SKÅDIS con accesorios, IKEA',precio:12000,uni:'c/u',libres:2,nuevo:34000,uso:'Usado',estado:'disponible',
  det:['76 × 56 cm','Con bandejas, recipientes, clips, ganchos y rieles'],
  fotos:[['img/esc-06-a.jpg','Tablero retocado'],['img/esc-06-b.jpg','Tablero SKÅDIS sin accesorios',T]]},
-{cod:'MUE-04',cat:'Muebles',nom:'Mueble de juguetes TROFAST, IKEA',precio:40000,nuevo:129000,uso:'Usado',estado:'disponible',
+{cod:'MUE-04',cat:'Muebles',nom:'Mueble de juguetes TROFAST, IKEA',precio:40000,nuevo:129000,uso:'Usado',estado:'vendido',
  det:['93 × 44 cm, 52 cm de alto','Con 4 canastos de metal y 3 cajas'],
  fotos:[['img/mue-04-b.jpg','El nuestro trae 4 canastos y 3 cajas',T],['img/mue-04-a.jpg','Vista general']]},
 {cod:'DOR-02',cat:'Dormitorio',nom:'Repisa de mañío y cuero, Abeja Reina',precio:20000,uni:'c/u',libres:2,dos:35000,nuevo:47900,uso:'Usado',estado:'disponible',
@@ -248,7 +248,7 @@ const items=[
 {cod:'ELE-08',cat:'Electro',nom:'Convector eléctrico Toyotomi CE-2088, 2000 W',precio:30000,uso:'Usado',estado:'disponible',
  det:['Convector con frente de vidrio, 2000 W','Calefacciona hasta 25 m²'],
  fotos:[['img/ele-08-a.jpg','Modelo Toyotomi CE-2088',T],['img/ele-08-b.jpg','Instalado en la pared',T]]},
-{cod:'ELE-09',cat:'Electro',nom:'Máquina de cabritas Blanik, 1000 W',precio:8000,uso:'Usado',estado:'disponible',
+{cod:'ELE-09',cat:'Electro',nom:'Máquina de cabritas Blanik, 1000 W',precio:8000,uso:'Usado',estado:'vendido',
  det:['Modelo BPCM018, con cúpula transparente','Para cabritas dulces o saladas'],
  fotos:[['img/ele-09-a.jpg','Modelo Blanik BPCM018',T],['img/ele-09-b.jpg','En uso',T]]},
 {cod:'ELE-03',cat:'Electro',nom:'Aspiradora de arrastre Thomas',precio:30000,nuevo:99990,uso:'Usado',estado:'disponible',
@@ -263,7 +263,7 @@ const items=[
 {cod:'DEC-01',cat:'Decoración',nom:'Escalera decorativa de bambú',precio:15000,uso:'Usado',estado:'disponible',
  det:[],
  fotos:[['img/dec-01-a.jpg','Vista frontal'],['img/dec-01-b.jpg','Con mantas, que no se incluyen']]},
-{cod:'LIV-01',cat:'Living',nom:'Sofá reclinable de 2 cuerpos, gris',precio:30000,uso:'Usado',estado:'disponible',
+{cod:'LIV-01',cat:'Living',nom:'Sofá reclinable de 2 cuerpos, gris',precio:30000,uso:'Usado',estado:'vendido',
  det:[],
  fotos:[['img/liv-01-a.jpg','Cerrado, color retocado'],['img/liv-01-b.jpg','Reclinado, color retocado']]}
 ];
@@ -279,7 +279,7 @@ const extra=i=>{
  return o};
 const draw=()=>{
  nav.innerHTML=cats.length<2?'':['Todo',...cats].map(c=>`<button data-c="${c}" aria-pressed="${c===sel}">${c}</button>`).join('');
- g.innerHTML=items.filter(i=>sel==='Todo'||i.cat===sel).map(i=>`<article class="${i.estado}"><div class="ph" tabindex="0" role="group" aria-label="Fotos de ${i.nom}">${i.fotos.length?'':'<div class="sin">Foto pendiente.<br>Pídala por WhatsApp.</div>'}${i.fotos.map(f=>`<figure><img src="${f[0]}" alt="${i.nom}: ${f[1]}"><figcaption>${f[2]?f[2]+'. ':''}${f[1]}</figcaption></figure>`).join('')}</div>
+ g.innerHTML=items.filter(i=>i.estado!=='vendido'&&(sel==='Todo'||i.cat===sel)).map(i=>`<article class="${i.estado}"><div class="ph" tabindex="0" role="group" aria-label="Fotos de ${i.nom}">${i.fotos.length?'':'<div class="sin">Foto pendiente.<br>Pídala por WhatsApp.</div>'}${i.fotos.map(f=>`<figure><img src="${f[0]}" alt="${i.nom}: ${f[1]}"><figcaption>${f[2]?f[2]+'. ':''}${f[1]}</figcaption></figure>`).join('')}</div>
  <div class="top"><span class="cod">${i.cod}</span><span class="st">${EST[i.estado]}</span></div><h2>${i.nom}</h2>
  <div class="pr">${$(i.precio)}${i.uni?' '+i.uni:''}${i.nota?`<small>${i.nota}</small>`:''}</div>${i.nuevo&&i.precio&&i.precio<i.nuevo?`<p class="ref">Nuevo: ${$(i.nuevo)}${i.uni?' '+i.uni:''}. <b>${Math.round(100-i.precio/i.nuevo*100)} % menos</b></p>`:''}${i.alt&&abierto(i)?`<div class="alt"><div class="pr">${$(i.alt.precio)}<small>${i.alt.nota}</small></div><p>${i.alt.txt}</p></div>`:''}<p class="uso">Estado: <b>${i.uso}</b></p><ul>${[...extra(i),...i.det].map(d=>`<li>${d}</li>`).join('')}${(i.link?(Array.isArray(i.link[0])?i.link:[i.link]):[]).map(l=>`<li><a href="${l[0]}" target="_blank" rel="noopener">${l[1]}</a></li>`).join('')}</ul>
  ${!abierto(i)?'':`<button class="pri" data-m="${i.cod}">Me interesa</button>`}</article>`).join('')};
